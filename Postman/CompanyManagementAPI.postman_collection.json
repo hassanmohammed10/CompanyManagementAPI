@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "a62c2c6e-9d2b-4b6d-8db5-2f1e2e6e0010",
+    "name": "CompanyManagementAPI - Technical Challenge",
+    "description": "Verification requests for the required Department and Employee endpoints, including success and failure scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"IT\", \"description\": \"Information Technology\", \"location\": \"Cairo\"}"
+            },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get Department By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments/1"
+          }
+        },
+        {
+          "name": "Get Department Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments/1/employees"
+          }
+        },
+        {
+          "name": "Get Employee Within Department (Nested Route)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments/1/employees/1"
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"IT Updated\", \"description\": \"Updated description\", \"location\": \"Giza\"}"
+            },
+            "url": "{{baseUrl}}/api/departments/1"
+          }
+        },
+        {
+          "name": "Delete Department (will return 400 if it has employees)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/departments/1"
+          }
+        },
+        {
+          "name": "Department Not Found (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments/99999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Ahmed Ali\", \"email\": \"ahmed.ali@example.com\", \"salary\": 10000, \"hireDate\": \"2026-11-19T00:00:00\", \"departmentId\": 1}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Get All Employees (Pagination)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees?pageNumber=1&pageSize=10"
+          }
+        },
+        {
+          "name": "Get Employee By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/1"
+          }
+        },
+        {
+          "name": "Get Employees By Department",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/department/1"
+          }
+        },
+        {
+          "name": "Get Employees By Salary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/salary/10000"
+          }
+        },
+        {
+          "name": "Search Employees By Name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/search/Ahmed"
+          }
+        },
+        {
+          "name": "Search Employees Without Name (Optional Route)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/search"
+          }
+        },
+        {
+          "name": "Filter Employees (Query String)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/filter?departmentId=1&minSalary=5000&maxSalary=15000"
+          }
+        },
+        {
+          "name": "Sort Salary Ascending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/sort-by-salary?descending=false"
+          }
+        },
+        {
+          "name": "Sort Salary Descending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/sort-by-salary?descending=true"
+          }
+        },
+        {
+          "name": "Alpha Constraint Valid",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/by-name/Ahmed"
+          }
+        },
+        {
+          "name": "Alpha Constraint Invalid (should not match route)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/by-name/Ahmed123"
+          }
+        },
+        {
+          "name": "Create Employee Invalid Email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Bad Email\", \"email\": \"not-an-email\", \"salary\": 1000, \"hireDate\": \"2026-11-19T00:00:00\", \"departmentId\": 1}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Create Employee Invalid Salary (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Bad Salary\", \"email\": \"bad.salary@example.com\", \"salary\": 0, \"hireDate\": \"2026-11-19T00:00:00\", \"departmentId\": 1}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Create Employee Invalid DepartmentId (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Bad Department\", \"email\": \"bad.department@example.com\", \"salary\": 1000, \"hireDate\": \"2026-11-19T00:00:00\", \"departmentId\": 99999}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Employee Not Found (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/99999"
+          }
+        }
+      ]
+    }
+  ]
+}
